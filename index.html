@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zainab Tanveer | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f9f5ef;
+      --blush: #e8c8b8;
+      --rose: #c4796a;
+      --deep: #2a1f1a;
+      --mid: #6b4c43;
+      --light: #f2ebe3;
+      --accent: #d4956b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--deep);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .4;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(249,245,239,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,121,106,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--rose); letter-spacing: 0.04em;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--rose);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    nav ul li a:hover { color: var(--rose); }
+    nav ul li a:hover::after { transform: scaleX(1); }
+
+    /* ─── HERO ─── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 6rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      right: -10%; top: 5%;
+      width: 55vw; height: 90vh;
+      background: radial-gradient(ellipse at center, var(--blush) 0%, transparent 70%);
+      opacity: 0.5;
+      border-radius: 50%;
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-text h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--deep);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-text h1 em {
+      font-style: italic; color: var(--rose);
+      display: block;
+    }
+
+    .hero-desc {
+      margin-top: 1.8rem;
+      font-size: 1rem;
+      color: var(--mid);
+      line-height: 1.7;
+      max-width: 380px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-btns {
+      margin-top: 2.5rem;
+      display: flex; gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 2.2rem;
+      background: var(--rose);
+      color: #fff;
+      border: none; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--mid); transform: translateY(-2px); }
+
+    .btn-outline {
+      padding: 0.85rem 2.2rem;
+      background: transparent;
+      color: var(--rose);
+      border: 1.5px solid var(--rose);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { background: var(--rose); color: #fff; transform: translateY(-2px); }
+
+    /* ─── HERO IMAGE ─── */
+    .hero-img-wrap {
+      position: relative; z-index: 2;
+      display: flex; justify-content: flex-end;
+      opacity: 0;
+      animation: fadeIn 1s 0.6s forwards;
+    }
+
+    .hero-img-frame {
+      position: relative;
+      width: 360px; height: 460px;
+    }
+
+    .hero-img-frame::before {
+      content: '';
+      position: absolute;
+      top: 18px; left: 18px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--blush);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    .hero-img-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: sepia(10%);
+    }
+
+    .hero-img-badge {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      background: var(--rose);
+      color: #fff;
+      padding: 1rem 1.3rem;
+      border-radius: 2px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      box-shadow: 0 8px 24px rgba(196,121,106,0.3);
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 7rem 6rem; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 2.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--light);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-left .big-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20rem;
+      font-weight: 300;
+      color: var(--blush);
+      line-height: 0.8;
+      user-select: none;
+      opacity: 0.6;
+    }
+
+    .about-right p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--mid);
+      margin-bottom: 1.2rem;
+    }
+
+    .skills-row {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      margin-top: 1.8rem;
+    }
+    .skill-tag {
+      padding: 0.4rem 1rem;
+      border: 1.5px solid var(--blush);
+      border-radius: 20px;
+      font-size: 0.78rem;
+      color: var(--mid);
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+    .skill-tag:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    /* Python highlighted tag */
+    .skill-tag.highlight {
+      border-color: var(--rose);
+      color: var(--rose);
+      font-weight: 500;
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--cream); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 20px rgba(42,31,26,0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(42,31,26,0.14);
+    }
+
+    .project-card .card-img {
+      width: 100%; height: 230px;
+      object-fit: cover;
+      display: block;
+      filter: sepia(5%);
+      transition: transform 0.5s ease;
+    }
+    .project-card:hover .card-img { transform: scale(1.04); }
+
+    .card-img-wrap { overflow: hidden; height: 230px; position: relative; }
+
+    .card-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--rose);
+      color: #fff;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+    }
+
+    .card-body { padding: 1.6rem; }
+    .card-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 0.6rem;
+    }
+    .card-body p {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.65;
+    }
+
+    .card-links {
+      display: flex; gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .card-link {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px solid var(--blush);
+      padding-bottom: 2px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .card-link:hover { border-color: var(--rose); }
+
+    /* ─── SCRUNCHIES gallery ─── */
+    .scrunchies-gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      height: 230px;
+    }
+    .scrunchies-gallery img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .project-card:hover .scrunchies-gallery img { transform: scale(1.05); }
+
+    /* ─── Python Project Placeholder ─── */
+    .python-project-banner {
+      width: 100%; height: 230px;
+      background: linear-gradient(135deg, #2a1f1a 0%, #4a2e25 50%, #c4796a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      position: relative;
+    }
+    .python-project-banner .py-icon {
+      font-size: 3.5rem;
+      line-height: 1;
+    }
+    .python-project-banner .py-label {
+      font-family: 'DM Sans', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+    }
+    .tech-pills {
+      display: flex; gap: 0.4rem; flex-wrap: wrap;
+      margin-top: 0.9rem;
+    }
+    .tech-pill {
+      padding: 0.2rem 0.65rem;
+      background: var(--light);
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: var(--mid);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CERTIFICATE ─── */
+    #certificates {
+      background: var(--light);
+      padding: 7rem 6rem;
+    }
+
+    .cert-card {
+      max-width: 680px;
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 30px rgba(42,31,26,0.08);
+      display: flex;
+      gap: 0;
+      margin-top: 1rem;
+      transition: transform 0.35s, box-shadow 0.35s;
+    }
+    .cert-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(42,31,26,0.13); }
+
+    .cert-left {
+      background: var(--rose);
+      padding: 2rem 1.5rem;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      min-width: 120px;
+      color: #fff;
+      text-align: center;
+    }
+    .cert-left .cert-icon { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .cert-left span {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .cert-right { padding: 2rem; }
+    .cert-right h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--deep);
+      margin-bottom: 0.4rem;
+    }
+    .cert-right .cert-platform {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+    .cert-right p {
+      font-size: 0.88rem;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* In-progress badge */
+    .cert-in-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #fff7ed;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+    }
+    .cert-in-progress::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .certs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .cert-img-wrap {
+      margin-top: 2rem;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(42,31,26,0.1);
+      max-width: 680px;
+    }
+    .cert-img-wrap img { width: 100%; display: block; }
+
+    /* ─── RESUME ─── */
+    #resume {
+      background: var(--deep);
+      text-align: center;
+      padding: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #resume::before {
+      content: 'RESUME';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      letter-spacing: 0.2em;
+      user-select: none;
+      white-space: nowrap;
+    }
+    #resume .section-label { color: var(--blush); }
+    #resume .section-title { color: #fff; }
+    #resume .section-title em { color: var(--blush); }
+    #resume p { color: rgba(255,255,255,0.6); margin-bottom: 2rem; font-size: 1rem; }
+    #resume .btn-primary { background: var(--blush); color: var(--deep); }
+    #resume .btn-primary:hover { background: #fff; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--cream); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--mid);
+      line-height: 1.75;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail {
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .contact-detail .icon {
+      width: 36px; height: 36px;
+      background: var(--blush);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail span { font-size: 0.9rem; color: var(--mid); }
+
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    form label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid var(--blush);
+      border-radius: 2px;
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--deep);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    form input:focus, form textarea:focus { border-color: var(--rose); }
+    form textarea { min-height: 130px; resize: vertical; }
+    form button {
+      width: fit-content;
+      padding: 0.9rem 2.4rem;
+      background: var(--rose); color: #fff;
+      border: none; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    form button:hover { background: var(--mid); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep);
+      text-align: center;
+      padding: 2rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--blush); border-radius: 3px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      #home { grid-template-columns: 1fr; padding: 7rem 1.8rem 3rem; text-align: center; }
+      #home::before { display: none; }
+      .hero-img-wrap { justify-content: center; margin-top: 3rem; }
+      .hero-img-frame { width: 280px; height: 360px; }
+      .hero-btns { justify-content: center; }
+      #about { grid-template-columns: 1fr; padding: 4rem 1.8rem; gap: 1rem; }
+      .about-left { display: none; }
+      section { padding: 5rem 1.8rem; }
+      #certificates { padding: 5rem 1.8rem; }
+      #resume { padding: 4rem 1.8rem; }
+      .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">ZT</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Courses</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-text">
+      <!-- UPDATED: Python added to eyebrow -->
+      <p class="hero-eyebrow">Front-End Developer · Data Analyst · Python Enthusiast</p>
+      <h1>Hello, I'm<br><em>Zainab Tanveer</em></h1>
+      <!-- UPDATED: Python mentioned in description -->
+      <p class="hero-desc">I build beautiful, interactive web experiences and transform raw data into meaningful insights using Python, Power BI, and more — one pixel and one dashboard at a time.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-frame">
+        <img src="1.jpeg" alt="Zainab Tanveer">
+        <div class="hero-img-badge">Creative &amp; Curious ✦</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-left">
+      <div class="big-letter">Z</div>
+    </div>
+    <div class="about-right reveal">
+      <p class="section-label">A little about me</p>
+      <h2 class="section-title">Crafting digital <em>experiences</em> with code &amp; data</h2>
+      <p>I'm a front-end web developer passionate about creating interactive, visually engaging websites. My toolkit includes HTML, CSS, and JavaScript — and I love bringing ideas to life on the web.</p>
+      <!-- UPDATED: Python paragraph added -->
+      <p>I'm also diving deep into Python — using it for data analysis, working with large datasets through tools like Dask, and building projects that turn raw data into real stories. Currently expanding my skills with a Data Analytics in Python course.</p>
+      <p>On the analytical side, I work with data to uncover trends and stories hidden in numbers, using tools like Power BI and Excel to build dashboards that make data understandable and actionable.</p>
+      <div class="skills-row">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <!-- UPDATED: Python highlighted -->
+        <span class="skill-tag highlight">Python</span>
+        <span class="skill-tag highlight">Pandas</span>
+        <span class="skill-tag highlight">Dask</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Dashboard Design</span>
+        <span class="skill-tag">UI/UX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="reveal">
+      <p class="section-label">What I've built</p>
+      <h2 class="section-title">My <em>Projects</em></h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Project 1: Airbnb -->
+      <div class="project-card reveal">
+        <div class="card-img-wrap">
+          <img class="card-img" src="2.JPG" alt="Airbnb Data Analysis Dashboard">
+          <span class="card-tag">Data Analysis</span>
+        </div>
+        <div class="card-body">
+          <h3>Airbnb Data Analysis</h3>
+          <p>An end-to-end data analysis project exploring Airbnb listing trends, pricing patterns, and occupancy rates — visualised through an interactive Power BI dashboard.</p>
+          <div class="card-links">
+            <a href="#" class="card-link">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Fluff & Tie -->
+      <div class="project-card reveal">
+        <div class="card-img-wrap" style="overflow:hidden; height:230px; position:relative;">
+          <div class="scrunchies-gallery">
+            <img src="3.jpg" alt="Fluff and Tie Website Screenshot 1">
+            <img src="4.jpg" alt="Fluff and Tie Website Screenshot 2">
+          </div>
+          <span class="card-tag">Web Development</span>
+        </div>
+        <div class="card-body">
+          <h3>Fluff &amp; Tie</h3>
+          <p>A fully interactive e-commerce website for a scrunchies brand — featuring product listings, a shopping cart, and a warm, playful design crafted for a delightful user experience.</p>
+          <div class="card-links">
+            <a href="https://github.com/zeynabtanveer/Fluff-n-Tie-E-commerce-website" target="_blank" class="card-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW Project 3: Hacker News Dask -->
+      <div class="project-card reveal">
+        <div class="card-img-wrap" style="position:relative;">
+          <div class="python-project-banner">
+            <div class="py-icon">🐍</div>
+            <div class="py-label">Python · Dask · Data</div>
+          </div>
+          <span class="card-tag">Python</span>
+        </div>
+        <div class="card-body">
+          <h3>Hacker News Analysis</h3>
+          <p>A large-scale data analysis project using Python and Dask to process and analyse Hacker News data — exploring trends in posts, engagement patterns, and story performance at scale.</p>
+          <div class="tech-pills">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Dask</span>
+            <span class="tech-pill">Pandas</span>
+            <span class="tech-pill">Data Cleaning</span>
+            <span class="tech-pill">EDA</span>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/zeynabtanveer/hacker_news_dask_project" target="_blank" class="card-link">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates">
+    <div class="reveal">
+      <p class="section-label">Learning &amp; Growth</p>
+      <h2 class="section-title">Courses &amp; <em>Certifications</em></h2>
+    </div>
+
+    <div class="certs-grid">
+
+      <!-- Certificate 1: Excel to Power BI (existing) -->
+      <div class="cert-card reveal">
+        <div class="cert-left">
+          <div class="cert-icon">🎓</div>
+          <span>Coursera</span>
+        </div>
+        <div class="cert-right">
+          <h3>From Excel to Power BI</h3>
+          <div class="cert-platform">Coursera · Certified</div>
+          <p>Mastered the full data workflow — from cleaning and modelling data in Excel to building rich, interactive dashboards in Power BI. Covered DAX formulas, data relationships, and storytelling through data visualisation.</p>
+          <a href="5.jpeg" class="card-link">View Certificate →</a>
+        </div>
+      </div>
+
+      <!-- NEW Certificate 2: Data Analytics in Python -->
+      <div class="cert-card reveal">
+        <div class="cert-left" style="background: var(--mid);">
+          <div class="cert-icon">🐍</div>
+          <span>In Progress</span>
+        </div>
+        <div class="cert-right">
+          <h3>Data Analytics in Python</h3>
+          <div class="cert-in-progress">Currently Learning</div>
+          <div class="cert-platform">Python · Data Analytics</div>
+          <p>Deepening my Python skills with a focus on data analytics — covering libraries like Pandas, NumPy, Matplotlib, and Seaborn for data wrangling, exploratory analysis, and building compelling visualisations from real-world datasets.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Certificate Image -->
+    <div class="cert-img-wrap reveal" style="margin-top: 2rem;">
+      <img src="5.jpeg" alt="From Excel to Power BI Certificate">
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="reveal">
+      <p class="section-label">My Story on a Page</p>
+      <h2 class="section-title">Download my <em>Résumé</em></h2>
+      <p>A full overview of my skills, experience, and education.</p>
+      <a href="Zainab CV.pdf" download class="btn-primary">Download CV ↓</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <p class="section-label">Let's Talk</p>
+        <h2 class="section-title">Get in <em>Touch</em></h2>
+        <p>Whether you want to collaborate on a project, have a question, or just want to say hi — my inbox is always open!</p>
+        <div class="contact-detail">
+          <div class="icon">📧</div>
+          <span>zeynabt04@gmail.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">📍</div>
+          <span>Rawalpindi, Pakistan</span>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">💼</div>
+          <span>Open to Freelance &amp; Opportunities</span>
+        </div>
+      </div>
+
+      <form id="contact-form" class="reveal">
+        <div>
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Sara Khan" required>
+        </div>
+        <div>
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" placeholder="sara@example.com" required>
+        </div>
+        <div>
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project or say hello..." required></textarea>
+        </div>
+        <button type="submit">Send Message ✦</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made by Zainab Tanveer &nbsp;·&nbsp; 2025</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button');
+      btn.textContent = 'Message Sent! ✓';
+      btn.style.background = '#6b4c43';
+      setTimeout(() => {
+        btn.textContent = 'Send Message ✦';
+        btn.style.background = '';
+        this.reset();
+      }, 3000);
+    });
+
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      sections.forEach(sec => {
+        if (scrollY >= sec.offsetTop - 80) {
+          document.querySelectorAll('nav a').forEach(a => a.style.color = '');
+          const active = document.querySelector(`nav a[href="#${sec.id}"]`);
+          if (active) active.style.color = 'var(--rose)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
